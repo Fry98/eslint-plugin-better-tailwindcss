@@ -85,7 +85,7 @@ The font size of the `<html>` element in pixels. By default, the root font size 
 If provided, this will be used to determine if arbitrary values can be replaced with predefined sizing scales.
 
 **Type**: `number | undefined`  
-**Default**: `undefined`
+**Default**: `16`
 
 <br/>
 

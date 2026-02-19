@@ -87,7 +87,7 @@ export const ROOT_FONT_SIZE_OPTION_SCHEMA = strictObject({
       number(),
       description("The root font size in pixels.")
     ),
-    undefined
+    16
   )
 });
 

@@ -238,6 +238,51 @@ describe.runIf(getTailwindCSSVersion().major >= 4)(enforceCanonicalClasses.name,
     });
   });
 
+  it("should default to 16px root font size when canonicalizing arbitrary values", () => {
+    lint(enforceCanonicalClasses, {
+      invalid: [
+        {
+          angular: `<img class="w-[8px] h-[8px]" />`,
+          angularOutput: `<img class="size-2 " />`,
+          html: `<img class="w-[8px] h-[8px]" />`,
+          htmlOutput: `<img class="size-2 " />`,
+          jsx: `() => <img class="w-[8px] h-[8px]" />`,
+          jsxOutput: `() => <img class="size-2 " />`,
+          svelte: `<img class="w-[8px] h-[8px]" />`,
+          svelteOutput: `<img class="size-2 " />`,
+          vue: `<template><img class="w-[8px] h-[8px]" /></template>`,
+          vueOutput: `<template><img class="size-2 " /></template>`,
+
+          errors: [
+            {
+              message: values(enforceCanonicalClasses.messages!.multiple, {
+                canonicalClass: "size-2",
+                classNames: "w-[8px], h-[8px]"
+              })
+            },
+            {
+              message: values(enforceCanonicalClasses.messages!.multiple, {
+                canonicalClass: "size-2",
+                classNames: "w-[8px], h-[8px]"
+              })
+            }
+          ],
+
+          files: {
+            "styles.css": css`
+              @import "tailwindcss";
+            `
+          },
+          settings: {
+            "better-tailwindcss": {
+              entryPoint: "styles.css"
+            }
+          }
+        }
+      ]
+    });
+  });
+
   it("should convert to logical properties", () => {
     lint(enforceCanonicalClasses, {
       invalid: [
